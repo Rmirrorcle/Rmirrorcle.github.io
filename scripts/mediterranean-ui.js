@@ -1,28 +1,40 @@
 /* global hexo */
 'use strict';
 
+// Build-time HTML enhancements for the sunlit Mediterranean theme.
+// Everything here is static HTML; scroll motion lives in source/js/med-motion.js.
+
 const REALMS = [
   {
     key: 'literature',
     label: 'Literature',
-    blurb: 'Stories, metaphor, language, and reflections on books and human experience.'
+    glyph: '¶',
+    blurb: 'Stories, metaphor, and the textures of human experience.'
   },
   {
     key: 'philosophy',
     label: 'Philosophy',
-    blurb: 'First principles, quiet paradoxes, ethics, and clear ways of seeing.'
+    glyph: '∴',
+    blurb: 'First principles, quiet paradoxes, and clear ways of seeing.'
   },
   {
     key: 'science',
     label: 'Science',
-    blurb: 'Laws of nature, models of reality, and curiosity about how the world works.'
+    glyph: 'λ',
+    blurb: 'Laws of nature, models of reality, and the joy of figuring out.'
   },
   {
     key: 'technology',
     label: 'Technology',
-    blurb: 'Software craft, systems, experiments, and tools built with intention.'
+    glyph: '</>',
+    blurb: 'Software, systems, and tools crafted with intention.'
   }
 ];
+
+// Words wrapped in *asterisks* get an accent colour when they light up.
+const STATEMENT =
+  'Some ideas arrive like *light* on *water* — brief, bright, and gone unless you catch them. ' +
+  'This notebook is where I *catch* them: in stories and arguments, in equations and code.';
 
 const BRAND_MARK_SVG = [
   '<span class="med-brand-mark" aria-hidden="true">',
@@ -34,17 +46,13 @@ const BRAND_MARK_SVG = [
   '</span>'
 ].join('');
 
-const HERO_ARCH_SVG = [
-  '<svg class="med-hero-motif" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
-  '<path d="M46 196V98C46 62.6538 74.6538 34 110 34C145.346 34 174 62.6538 174 98V196" stroke="#D99426" stroke-opacity="0.24" stroke-width="1.5"/>',
-  '<path d="M62 196V100C62 73.4903 83.4903 52 110 52C136.51 52 158 73.4903 158 100V196" stroke="#16698E" stroke-opacity="0.16" stroke-width="1.2"/>',
-  '<circle cx="110" cy="102" r="24" fill="#E39D2E" fill-opacity="0.18"/>',
-  '<circle cx="110" cy="102" r="15" fill="#E39D2E" fill-opacity="0.28"/>',
-  '<path d="M54 142C73 132 91 132 110 142C129 152 147 152 166 142" stroke="#16698E" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round"/>',
-  '<path d="M66 158C81 150 95 150 110 158C125 166 139 166 154 158" stroke="#C85A32" stroke-opacity="0.30" stroke-width="1.8" stroke-linecap="round"/>',
-  '<line x1="34" y1="196" x2="186" y2="196" stroke="#C8B79E" stroke-opacity="0.45" stroke-width="1.2"/>',
-  '</svg>'
-].join('');
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 function collectCategories(urlFor) {
   const categories = hexo.locals.get('categories');
@@ -54,8 +62,7 @@ function collectCategories(urlFor) {
       if (cat && cat.name && cat.length > 0) {
         catMap.set(cat.name.trim().toLowerCase(), {
           href: urlFor(cat.path),
-          count: cat.length,
-          name: cat.name.trim()
+          count: cat.length
         });
       }
     });
@@ -63,20 +70,105 @@ function collectCategories(urlFor) {
   return catMap;
 }
 
+function countLabel(n) {
+  return `${n} ${n === 1 ? 'essay' : 'essays'}`;
+}
+
+function buildStatement() {
+  const words = STATEMENT.split(/\s+/).filter(Boolean).map(token => {
+    const accent = /^\*.*\*[^\w]*$/.test(token) || /^\*[^*]+\*$/.test(token);
+    const clean = token.replace(/\*/g, '');
+    const cls = accent ? 'med-word med-word-accent' : 'med-word';
+    return `<span class="${cls}">${escapeHtml(clean)}</span>`;
+  });
+  return words.join(' ');
+}
+
+function buildHomeSections(urlFor) {
+  const heroSrc = urlFor('/images/hero-mediterranean.jpg');
+  const catMap = collectCategories(urlFor);
+  const categoriesHref = urlFor('/categories/');
+
+  const fieldCards = REALMS.map((realm, i) => {
+    const found = catMap.get(realm.key);
+    const href = found ? found.href : `${categoriesHref}#realm-${realm.key}`;
+    const meta = found ? countLabel(found.count) : 'Coming soon';
+    return [
+      `<a class="med-field-card med-reveal" data-realm="${realm.key}" href="${href}">`,
+      `<span class="med-field-index">0${i + 1}</span>`,
+      `<h3 class="med-field-title">${realm.label}</h3>`,
+      `<p class="med-field-blurb">${realm.blurb}</p>`,
+      '<span class="med-field-foot">',
+      `<span class="med-field-meta">${meta}</span>`,
+      '<span class="med-field-arrow" aria-hidden="true">',
+      '<svg viewBox="0 0 16 16" fill="none"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      '</span>',
+      '</span>',
+      `<span class="med-field-glyph" aria-hidden="true">${escapeHtml(realm.glyph)}</span>`,
+      '</a>'
+    ].join('');
+  }).join('');
+
+  return [
+    // 1. Full-bleed landscape hero
+    '<section class="med-hero-full" aria-label="Introduction">',
+    '<div class="med-hero-media">',
+    `<img class="med-hero-img" src="${heroSrc}" alt="Whitewashed village on a Mediterranean cliff above a calm sea at golden hour" fetchpriority="high" decoding="async">`,
+    '</div>',
+    '<div class="med-hero-shade" aria-hidden="true"></div>',
+    '<div class="med-hero-inner">',
+    '<p class="med-hero-kicker">A sunlit notebook</p>',
+    '<h2 class="med-hero-title">Flashes of thought,<br>under open skies.</h2>',
+    '<p class="med-hero-sub">Essays and sudden intuitions across literature, philosophy, science, and technology.</p>',
+    '<div class="med-hero-actions">',
+    '<a class="med-btn med-btn-primary" href="#latest">Start reading</a>',
+    '<a class="med-btn-link" href="#fields">Explore the fields <span aria-hidden="true">›</span></a>',
+    '</div>',
+    '</div>',
+    '<a class="med-scroll-cue" href="#statement" aria-label="Scroll down"><span></span></a>',
+    '</section>',
+
+    // 2. Scroll-lit statement (words light up as you scroll)
+    '<section class="med-statement" id="statement">',
+    '<div class="med-wrap">',
+    '<p class="med-eyebrow med-reveal">The notebook</p>',
+    `<p class="med-statement-text" data-med-words>${buildStatement()}</p>`,
+    '</div>',
+    '</section>',
+
+    // 3. Four fields bento grid
+    '<section class="med-fields" id="fields">',
+    '<div class="med-wrap">',
+    '<div class="med-section-head med-reveal">',
+    '<p class="med-eyebrow">Fields of inquiry</p>',
+    '<h2 class="med-display">Four horizons.<br><span class="med-display-muted">One curious mind.</span></h2>',
+    '</div>',
+    `<div class="med-field-grid">${fieldCards}</div>`,
+    '</div>',
+    '</section>'
+  ].join('\n');
+}
+
+function addBodyClass(str, cls) {
+  return str.replace(/<body([^>]*)>/, (match, attrs) => {
+    if (/\sclass="/.test(attrs)) {
+      return `<body${attrs.replace(/\sclass="([^"]*)"/, ` class="$1 ${cls}"`)}>`;
+    }
+    return `<body class="${cls}"${attrs}>`;
+  });
+}
+
 hexo.extend.filter.register('after_render:html', function(str, data) {
   if (!str || typeof str !== 'string') return str;
 
   const urlFor = hexo.extend.helper.get('url_for').bind(hexo);
 
-  // 1. Add minimalist Mediterranean sun-and-wave mark to the top brand link
+  // Brand mark in the navigation bar
   if (!str.includes('med-brand-mark')) {
-    str = str.replace(
-      /(<a[^>]*class="brand"[^>]*>\s*)/,
-      `$1${BRAND_MARK_SVG}`
-    );
+    str = str.replace(/(<a[^>]*class="brand"[^>]*>\s*)/, `$1${BRAND_MARK_SVG}`);
   }
 
-  // 2. Tag category links with data-realm attributes for subtle Mediterranean palette accents
+  // Colour-coded category pills in post meta
   str = str.replace(
     /<a([^>]*href="[^"]*\/categories\/[^"]*"[^>]*)><span itemprop="name">([^<]+)<\/span><\/a>/g,
     (match, attrs, catName) => {
@@ -85,59 +177,36 @@ hexo.extend.filter.register('after_render:html', function(str, data) {
     }
   );
 
-  // 3. Inject sunlit Mediterranean editorial masthead on page 1 of the homepage
-  const isHomeFirstPage =
-    str.includes('class="main-inner index posts-expand"') &&
-    (!data || !data.page || !data.page.current || data.page.current === 1) &&
-    !str.includes('class="med-hero"');
+  // Homepage (page 1): full-bleed hero, statement, and fields before <main>
+  const isHome = str.includes('class="main-inner index posts-expand"');
+  const isFirstPage = !data || !data.page || !data.page.current || data.page.current === 1;
 
-  if (isHomeFirstPage) {
-    const catMap = collectCategories(urlFor);
-    const fallbackCategoriesHref = urlFor('/categories/');
-    const realmPills = REALMS.map(realm => {
-      const found = catMap.get(realm.key);
-      const href = found ? found.href : `${fallbackCategoriesHref}#realm-${realm.key}`;
-      return [
-        `<a class="med-realm-pill" data-realm="${realm.key}" href="${href}">`,
-        '<span class="med-realm-dot" aria-hidden="true"></span>',
-        `<span class="med-realm-name">${realm.label}</span>`,
-        '</a>'
-      ].join('');
-    }).join('');
-
-    const heroHtml = [
-      '<section class="med-hero" aria-label="Introduction">',
-      HERO_ARCH_SVG,
-      '<div class="med-hero-content">',
-      '<p class="med-hero-eyebrow"><span class="med-sun-dot" aria-hidden="true"></span>Sunlit Notebook</p>',
-      '<h2 class="med-hero-title">Flashes of thought, gathered in the open air.</h2>',
-      '<p class="med-hero-lead">Short essays, sudden intuitions, and quiet inquiries roaming across literature, philosophy, science, and technology.</p>',
-      `<div class="med-realms" role="navigation" aria-label="Fields of inquiry">${realmPills}</div>`,
-      '</div>',
-      '</section>',
-      '<div class="med-stream-header"><span>Journal Entries</span><span class="med-stream-rule" aria-hidden="true"></span></div>'
-    ].join('');
-
+  if (isHome && isFirstPage && !str.includes('med-hero-full')) {
+    str = addBodyClass(str, 'med-has-hero');
+    str = str.replace('<main class="main">', `${buildHomeSections(urlFor)}\n<main class="main">`);
     str = str.replace(
       /(<div class="main-inner index posts-expand">)/,
-      `$1\n${heroHtml}`
+      '$1\n<div class="med-section-head med-reveal" id="latest"><p class="med-eyebrow">Journal</p><h2 class="med-display">Latest writing.</h2></div>'
     );
+  } else if (!str.includes('med-inner-page')) {
+    str = addBodyClass(str, 'med-inner-page');
   }
 
-  // 4. Enrich the Categories page with the Four Horizons overview grid
+  // Categories page: Four Horizons overview grid
   if (str.includes('class="category-all-page"') && !str.includes('med-realms-grid')) {
     const catMap = collectCategories(urlFor);
     const cardsHtml = REALMS.map(realm => {
       const found = catMap.get(realm.key);
       const badge = found
-        ? `<span class="med-realm-count">${found.count} ${found.count === 1 ? 'essay' : 'essays'}</span>`
-        : '<span class="med-realm-count is-upcoming">Upcoming</span>';
+        ? `<span class="med-realm-count">${countLabel(found.count)}</span>`
+        : '<span class="med-realm-count is-upcoming">Coming soon</span>';
       const inner = [
         '<div class="med-realm-card-top">',
-        `<span class="med-realm-card-title"><span class="med-realm-dot" aria-hidden="true"></span>${realm.label}</span>`,
+        `<span class="med-realm-card-title">${realm.label}</span>`,
         badge,
         '</div>',
-        `<p class="med-realm-card-blurb">${realm.blurb}</p>`
+        `<p class="med-realm-card-blurb">${realm.blurb}</p>`,
+        `<span class="med-realm-glyph" aria-hidden="true">${escapeHtml(realm.glyph)}</span>`
       ].join('');
 
       if (found) {

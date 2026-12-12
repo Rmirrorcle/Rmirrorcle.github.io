@@ -1,4 +1,16 @@
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('med-js');
+    // Safety net: never leave content hidden if the motion script fails to load.
+    setTimeout(function () {
+      if (!window.__medMotionReady) root.classList.remove('med-js');
+    }, 3000);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="preload" as="image" href="/images/hero-mediterranean.jpg" fetchpriority="high">
