@@ -1,38 +1,21 @@
 ---
-title: Hello World
+title: Welcome to rmirrorcle
+date: 2026-12-12 13:48:30
+tags:
+  - introduction
+categories:
+  - Notes
 ---
-Welcome to [Hexo](https://hexo.io/)! This is your very first post. Check [documentation](https://hexo.io/docs/) for more info. If you get any problems when using Hexo, you can find the answer in [troubleshooting](https://hexo.io/docs/troubleshooting.html) or you can ask me on [GitHub](https://github.com/hexojs/hexo/issues).
 
-## Quick Start
+Welcome to my little corner of the internet.
 
-### Create a new post
+This blog is a notebook for things I am building, ideas I am exploring, and lessons I want to remember. Posts will be written with one simple goal: make complicated things clearer.
 
-``` bash
-$ hexo new "My New Post"
-```
+## What you'll find here
 
-More info: [Writing](https://hexo.io/docs/writing.html)
+- Notes on software engineering
+- Practical experiments and project write-ups
+- Thoughts on design, learning, and creative work
+- The occasional useful discovery
 
-### Run server
-
-``` bash
-$ hexo server
-```
-
-More info: [Server](https://hexo.io/docs/server.html)
-
-### Generate static files
-
-``` bash
-$ hexo generate
-```
-
-More info: [Generating](https://hexo.io/docs/generating.html)
-
-### Deploy to remote sites
-
-``` bash
-$ hexo deploy
-```
-
-More info: [Deployment](https://hexo.io/docs/one-command-deployment.html)
+Thanks for stopping by. You can learn more on the [About](/about/) page.

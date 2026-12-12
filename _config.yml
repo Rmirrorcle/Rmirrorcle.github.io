@@ -3,11 +3,15 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Hexo
-subtitle: ''
-description: ''
+title: rmirrorcle
+subtitle: 'Notes on code, design & curiosity'
+description: 'A personal blog about building thoughtful software and sharing what I learn.'
 keywords:
-author: John Doe
+  - technology
+  - programming
+  - software
+  - personal blog
+author: Ricky
 language: en
 timezone: ''
 
@@ -40,7 +44,7 @@ external_link:
   exclude: ''
 filename_case: 0
 render_drafts: false
-post_asset_folder: false
+post_asset_folder: true
 relative_link: false
 future: true
 syntax_highlighter: highlight.js
@@ -96,7 +100,7 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: landscape
+theme: next
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
