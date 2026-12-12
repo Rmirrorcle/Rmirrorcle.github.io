@@ -1,16 +1,20 @@
 ---
 title: About
 date: 2026-12-12 13:48:30
+comments: false
 ---
 
-# Hello, I'm Ricky
+Hello, I'm **Ricky**.
 
-This is where I document things I am learning, ideas I find interesting, and projects I am building.
+**rmirrorcle** is my open-air notebook — a quiet place to catch sudden flashes of thought and shape them into clear, concise essays before they fade.
 
-I write about software, technology, and the craft of turning rough ideas into useful, thoughtful experiences.
+Curiosity rarely stays inside a single border, so the writing here wanders across four connected landscapes:
 
-## Currently
+- **Literature** — stories, language, metaphor, and the textures of human experience
+- **Philosophy** — first principles, quiet paradoxes, and ways of seeing clearly
+- **Science** — laws of nature, models of reality, and the pleasure of figuring things out
+- **Technology** — software, systems, and tools crafted with care
 
-- Building and learning in public
-- Exploring better ways to design and ship software
-- Writing down what I learn along the way
+> "To see things in the seed, that is genius." — Laozi
+
+Thanks for reading and sharing a moment in the sun. You can also find my projects on [GitHub](https://github.com/rmirrorcle).

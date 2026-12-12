@@ -4,13 +4,15 @@
 
 # Site
 title: rmirrorcle
-subtitle: 'Notes on code, design & curiosity'
-description: 'A personal blog about building thoughtful software and sharing what I learn.'
+subtitle: 'Flashes of thought under open skies'
+description: 'Essays, fragments, and sudden intuitions spanning literature, philosophy, science, and technology.'
 keywords:
+  - literature
+  - philosophy
+  - science
   - technology
-  - programming
-  - software
-  - personal blog
+  - essays
+  - personal notebook
 author: Ricky
 language: en
 timezone: ''

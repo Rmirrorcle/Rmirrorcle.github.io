@@ -1,21 +1,31 @@
 ---
 title: Welcome to rmirrorcle
 date: 2026-12-12 13:48:30
-tags:
-  - introduction
+description: 'Opening a sunlit notebook for sudden sparks of thought — short essays and inquiries spanning literature, philosophy, science, and technology.'
 categories:
-  - Notes
+  - Philosophy
+tags:
+  - notebook
+  - beginnings
 ---
 
-Welcome to my little corner of the internet.
+Welcome to my quiet corner of the internet.
 
-This blog is a notebook for things I am building, ideas I am exploring, and lessons I want to remember. Posts will be written with one simple goal: make complicated things clearer.
+Some of the best ideas arrive unannounced — a sentence underlined in a novel, an unexpected symmetry in physics, a philosophical question while walking, or a clean abstraction while building software. Too often, those flashes vanish if they aren't given a home.
 
-## What you'll find here
+This site is that home: a concise, sunlit notebook kept deliberately simple so ideas have room to breathe.
 
-- Notes on software engineering
-- Practical experiments and project write-ups
-- Thoughts on design, learning, and creative work
-- The occasional useful discovery
+> Thought grows clearest where there is light, open air, and no unnecessary noise.
 
-Thanks for stopping by. You can learn more on the [About](/about/) page.
+## Four horizons
+
+Rather than keeping disciplines in separate boxes, essays here move freely across:
+
+- **Literature** — readings, fragments, and reflections on narrative and style
+- **Philosophy** — questions of meaning, epistemology, ethics, and clarity of mind
+- **Science** — curiosity about how the natural world works beneath the surface
+- **Technology** — engineering notes, architecture, and thoughtful digital craft
+
+Whether an entry is a three-minute observation or a deeper essay, the aim stays the same: write with honesty, warmth, and precision.
+
+Learn more on the [About](/about/) page, or browse by field in [Categories](/categories/).
